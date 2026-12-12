@@ -1,6 +1,8 @@
-# TEAM — Danh sách thành viên nhóm
+# TEAM — MyBloodyValentine
 
-**Bắt buộc:** giữ tệp `TEAM.md` ở thư mục gốc của fork nộp bài. Liệt kê đầy đủ mọi thành viên, **bao gồm nhóm trưởng**. Thêm hoặc bớt dòng cho đúng số người thực tế; không để dòng điền mẫu trong bản nộp.
+**K5 · L3 · Track 1 · Day 26 — AI Adoption & Change Management**
+
+[Dashboard Hành Động v2](report/dashboard-v2.md) · [Memo quyết định](report/decision-memo.md)
 
 - **Tên nhóm:** MyBloodyValentine
 - **Nhóm trưởng:** Bùi Quang Hiếu
@@ -10,18 +12,18 @@
 | STT | Họ và tên | MSSV | Vai trò | Phân công |
 |---:|---|---|---|---|
 | 1 | Bùi Quang Hiếu | 2A202603639 | Nhóm trưởng · Điều phối & Workflow | Khóa phạm vi, quản lý fork & link nộp; thiết kế AS-IS/TO-BE, ranh giới người–AI, bàn giao, kiểm soát 3 thời điểm và lộ trình 30–60–90 ngày |
-| 2 | Nguyễn Xuân Hùng | 2A202603599 | Bằng chứng/QA & Đo lường/Quyết định | Quét 5 vùng, phân tích framework, chuẩn hóa Khối A–B (`M1`–`M3`), luật quyết định `Tiếp tục/Sửa/Dừng`, soạn và đối chiếu `decision-memo.md` với `dashboard-v2.md` |
+| 2 | Nguyễn Xuân Hùng | 2A202603599 | Bằng chứng/QA & Đo lường/Quyết định | Quét 5 vùng, phân tích framework, chuẩn hóa Khối A–B (`M0`–`M3`), luật quyết định `Tiếp tục/Sửa/Dừng`, soạn và đối chiếu `decision-memo.md` với `dashboard-v2.md` |
 
 ## INDIVIDUAL — Đóng góp của từng thành viên
 
-### BuiQuangHieu-2A202603639
+### Bùi Quang Hiếu — 2A202603639
 
-- **Công việc đã làm:** Quản lý fork nhóm, thống nhất phạm vi bài theo tình huống sử dụng GitHub Copilot (`W1`–`W3`); hoàn thiện thiết kế quy trình AS-IS/TO-BE, phân tầng người–AI, cơ chế bàn giao, kiểm soát 3 thời điểm và lộ trình 30–60–90 ngày trong `report/dashboard-v2.md`; gắn liên kết báo cáo tại `README.md`. *(Cần cập nhật thêm phần tự kiểm và số liệu thực tế nhóm thu thập trước khi chốt nộp.)*
-- **Minh chứng:** `TEAM.md`, `README.md`, các mục 1, 5, 6 trong `report/dashboard-v2.md`.
-- **Điều đã học:** *(Hiếu tự điền ngắn gọn sau khi rà lại `dashboard-v2.md` và `decision-memo.md` — ví dụ: cách tách bước tạo nháp của AI với bước phê duyệt/kiểm soát của người để tránh dồn lỗi sang khâu review PR.)*
+- **Công việc đã làm:** Quản lý fork, thống nhất tình huống GitHub Copilot và ba workflow. Thiết kế luồng trước/sau, phân định phần việc của người và AI, quy định bàn giao cho reviewer và xây dựng lộ trình 30–60–90 ngày. Tổng hợp liên kết bài nộp.
+- **Minh chứng:** [README](README.md) và mục 1, 5, 6 của [dashboard](report/dashboard-v2.md).
+- **Điều đã học:** Nếu để Copilot vừa đề xuất logic vừa tự chọn ca kiểm thử, cả hai có thể cùng bỏ sót một yêu cầu. Việc người viết chốt kết quả mong đợi trước khi nhờ AI viết test giúp phát hiện sai lệch ngay tại máy, thay vì chờ reviewer phát hiện.
 
-### NguyenXuanHung-2A202603599
+### Nguyễn Xuân Hùng — 2A202603599
 
-- **Công việc đã làm:** Tham gia khóa phạm vi (`W1`–`W3`); thực hiện quét 5 vùng, xác định giả thuyết nguyên nhân gốc (`A1`, `A2`) và chọn framework Mollick + Chuỗi kiểm soát tin cậy; xây dựng Khối B (`M1`–`M3`), luật quyết định (`Dừng / Sửa / Tiếp tục`) trong `report/dashboard-v2.md` và soạn `report/decision-memo.md`. *(Cần cập nhật thêm số liệu đo thực tế nhóm thu thập trước khi chốt nộp.)*
-- **Minh chứng:** Các mục 2, 3, 4, 7, 8 trong `report/dashboard-v2.md`, `report/decision-memo.md`.
-- **Điều đã học:** *(Hùng tự điền ngắn gọn sau khi rà lại bài — ví dụ: không thể kết luận adoption chỉ dựa vào việc đã bật Copilot mà phải đo tỷ lệ pass review lần đầu và rework ở cấp workflow.)*
+- **Công việc đã làm:** Tham gia khóa phạm vi, quét năm vùng, đề xuất hai giả thuyết A1–A2 và chọn Mollick cùng chuỗi kiểm soát tin cậy. Xây dựng bảng đo lường, quy tắc quyết định và soạn memo.
+- **Minh chứng:** Mục 2–4, 7–8 của [dashboard](report/dashboard-v2.md) và [memo quyết định](report/decision-memo.md).
+- **Điều đã học:** PR được duyệt ngay vòng đầu vẫn có thể là kết quả của nhiều lần sửa tay trước khi mở PR. Muốn đánh giá Copilot, cần đo riêng gợi ý ban đầu và phần việc phải làm lại, thay vì chỉ đếm lượt dùng hoặc số PR được duyệt.

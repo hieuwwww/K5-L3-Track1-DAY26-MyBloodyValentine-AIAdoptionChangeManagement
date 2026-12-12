@@ -2,11 +2,15 @@
 
 **Bài nhóm · 120 phút · mỗi nhóm nộp đúng một repo chung.** Nhóm trưởng fork repo đề bài và nộp link fork của nhóm. Thành viên không tạo repo nộp riêng. Tệp [TEAM.md](TEAM.md) ở thư mục gốc là bắt buộc và phải có đầy đủ danh sách thành viên.
 
-## Hồ sơ bài làm của nhóm (MyBloodyValentine)
+## Bài làm · MyBloodyValentine
 
-- **Thành viên & phân công:** [TEAM.md](TEAM.md)
-- **Dashboard Hành Động v2:** [report/dashboard-v2.md](report/dashboard-v2.md)
-- **Memo quyết định:** [report/decision-memo.md](report/decision-memo.md)
+**Chủ đề:** Sử dụng GitHub Copilot khi viết tính năng, viết unit test và sửa Pull Request theo phản hồi của người review.
+
+| Tệp | Nội dung |
+|---|---|
+| [Thành viên và phân công](TEAM.md) | Vai trò và đóng góp cá nhân |
+| [Dashboard Hành Động v2](report/dashboard-v2.md) | Chẩn đoán, luồng trước và sau can thiệp, chỉ số và lộ trình 30–60–90 ngày |
+| [Memo quyết định](report/decision-memo.md) | Đề xuất **Sửa** và điều kiện để tiếp tục hoặc dừng thử nghiệm |
 
 ## Bài tập
 

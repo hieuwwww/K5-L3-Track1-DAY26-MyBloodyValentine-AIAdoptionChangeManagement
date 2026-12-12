@@ -1,49 +1,26 @@
-# Memo Quyết Định · K5 · L3 · Track 1 · Day26
+# Sửa quy trình trước khi mở rộng GitHub Copilot
 
-> **Quyết định:** **SỬA (Đề xuất có điều kiện — chưa mở rộng áp dụng đại trà vì hiện chưa đủ dữ liệu đo thực tế)**
+**Đề xuất có điều kiện · MyBloodyValentine.** Chưa có số đo M0–M3. Nhóm đề nghị kiểm tra đầu vào và chất lượng bản đầu trước khi thử nghiệm, chưa kết luận Copilot làm tăng hay giảm số vòng sửa PR.
 
----
+### Vì sao cần sửa?
 
-## 1. Triệu chứng và nguyên nhân
+Trong một PR tìm kiếm đã merge, bài test ban đầu kiểm tra từ khóa tiếng Việt và phân trang. Commit kế tiếp bổ sung hai trường hợp cần loại khi chỉ lấy nội dung có thể phát: mục chưa sẵn sàng và video (E3, [dashboard mục 2](dashboard-v2.md)). Vì vậy ở W2, người viết cần xác định cả kết quả phải có lẫn kết quả phải loại trước khi giao AI viết test. Quy trình cũ chưa ghi kỳ vọng này trước khi gọi AI (E1), cũng chưa xác định cách truy nguồn lỗi lặp (E2). 
 
-- **Phạm vi bị ảnh hưởng:** Nhóm **Thành viên phát triển (Developers)** sử dụng **GitHub Copilot** (Code Completion & Copilot Chat) trên 3 quy trình cốt lõi: `W1` (sinh code tính năng theo spec), `W2` (viết unit test) và `W3` (sửa PR theo phản hồi review).
-- **Triệu chứng quan sát được:** Dù đã bật và sử dụng Copilot ở `W1` và `W2`, tại bước review PR (`W3`), Reviewer vẫn phải yêu cầu chỉnh sửa nhiều vòng hoặc Developer phải viết lại thủ công vì code gợi ý lệch quy ước/kiến trúc repo và unit test thiên về happy path hoặc mock quá mức.
-- **Nguyên nhân gốc đang xử lý *(giả thuyết chờ kiểm chứng)*:**
-  - `A1`: Thiếu ngữ cảnh chuẩn và thiếu bước kiểm chứng đầu ra trước khi mở PR ở `W1`/`W2`, khiến lỗi dồn sang `W3`.
-  - `A2`: Chưa phân định ranh giới việc người giữ lại vs việc giao AI nháp và chưa có vòng tổng hợp lỗi lặp từ `W3`.
+### Thay đổi đề xuất
 
-## 2. Bằng chứng và framework đã dùng
+- **A1 · Mollick:** Developer chốt hành vi mong đợi và ca biên, Copilot soạn nháp. Developer chấm bản đầu trước khi sửa. Reviewer chỉ nhận khi CI đạt và phiếu tự kiểm đầy đủ; phản hồi trong 24 giờ làm việc.
+- **A2 · Chuỗi kiểm soát tin cậy:** Reviewer xác nhận nguồn lỗi với người viết. Nếu cùng lỗi xuất hiện trên hai PR khác nhau trong một tuần, Tech Lead tạm chuyển bước đó sang làm tay, cập nhật quy ước và kiểm lại trên PR kế tiếp.
 
-- **Tình trạng bằng chứng:** Hiện tại các chỉ số định lượng (`M1`, `M2`, `M3`) đang ở trạng thái **`Chưa đo`** theo quy chuẩn đơn vị 1 PR hợp lệ. Nhóm không dùng số ước lượng hay số giả làm kết quả đo; thay vào đó thiết kế phép đo trên `n = 10` PR hợp lệ gần nhất (ẩn danh tác giả) để kiểm chứng nguyên nhân `A1`, `A2` và loại trừ giả thuyết thay thế (lỗi do spec đầu vào mơ hồ).
-- **Framework áp dụng:**
-  - **Phân tầng Mollick (`Just Me / Delegated / Automated`):** Giúp tách rõ phần người bắt buộc giữ (`Just Me`: chốt thiết kế, liệt kê tối thiểu 3 edge case trước khi viết test, duyệt PR cuối, tự code module bảo mật) khỏi phần giao AI nháp (`Delegated`: sinh code khung và unit test theo danh sách biên đã chốt).
-  - **Chuỗi kiểm soát tin cậy (Trước / Trong / Sau):** Giúp bổ sung 3 điểm chặn trực tiếp (kiểm tra cấu hình loại trừ secret trước khi prompt, **PR Self-Check** trước khi mở `W3`, gắn nhãn `ai-rework` sau review).
+### Ai làm gì và khi nào đổi quyết định?
 
-## 3. Can thiệp chính
+**D1–D30:** Đến D7, Hùng xác minh với người viết và Reviewer xem E3 là bổ sung theo yêu cầu cũ hay đổi đặc tả, có dùng Copilot ở bước nào không; rà tối đa 10 PR cũ để phân loại nguyên nhân. Hiếu chuẩn bị phiếu trước D10. Cả hai đo nền trên 10 PR mới với ít nhất 10 lượt gợi ý đầu. D30 chỉ thử hẹp khi có quyền, người kiểm, đường lui, đủ mẫu và có ca trả sửa liên quan A1 hoặc A2.
 
-Khớp **Khối A** trong [Dashboard Hành Động v2](dashboard-v2.md):
-- **Xử lý `A1`:** Tại cuối `W1`/`W2` (trước khi chuyển sang `W3`), bắt buộc Developer hoàn thành **PR Self-Check** (đối chiếu code với spec, xác nhận danh sách edge case đã được unit test kiểm tra thật). Reviewer chỉ nhận PR khi CI xanh và Self-Check đã điền đủ; SLA phản hồi 24 giờ làm việc.
-- **Xử lý `A2`:** Spec Owner / Tech Lead ban hành quy chuẩn ngữ cảnh repo, danh mục module nhạy cảm cấm giao AI viết trọn (`Just Me`), và cơ chế gắn nhãn `ai-rework` tại `W3` để tổng hợp lỗi lặp hàng tuần.
-- **Đường lui an toàn:** Khi Copilot lặp sai ≥ 2 lần cho cùng một hàm hoặc đụng module bảo mật/xác thực, Developer ngắt gợi ý AI và chuyển sang viết thủ công hoàn toàn.
+**D60 và D90:** Mỗi kỳ cần 10 PR hợp lệ, ít nhất 10 lượt gợi ý đầu và 100% phiếu tự kiểm. Đọc theo thứ tự sau, căn cứ [mục 7–8 của dashboard](dashboard-v2.md):
 
-## 4. Quyết định và căn cứ
+1. **Dừng** ngay khi gửi dữ liệu trái phép hoặc lỗi nghiêm trọng lọt vào nhánh chính; cũng dừng nếu M1 < 40% trong hai tuần liên tiếp sau khi sửa, mỗi tuần có ít nhất 5 PR được review lần đầu. Tech Lead chuyển bước liên quan sang làm tay, rà sự cố trong 24 giờ; chỉ xét thử lại sau khắc phục, xác nhận quyền và kiểm đạt 3 PR có giám sát.
+2. **Sửa** nếu chưa đủ căn cứ, còn lỗi chặn hoặc không đạt điều kiện duy trì. Hiếu và Hùng kiểm lại sau 14 ngày. Thời gian giảm không bù được chất lượng giảm dưới ngưỡng.
+3. **Tiếp tục thử hẹp** khi M0 ≥ 80% gợi ý đầu đạt, M1 ≥ 75% PR được duyệt lần đầu, M2 ≤ 25% PR cần ít nhất hai vòng sửa do lỗi code/test và không tăng so với nền, M3 (trung vị giờ mở đến duyệt) không chậm hơn nền. **Chỉ mở rộng từ D90** khi cả hai kỳ liên tiếp đều đạt các điều kiện trên, M3 giảm ≥ 20% mỗi kỳ so với nền và có người vận hành cùng người kiểm dự phòng.
 
-- **Đối chiếu chỉ số Khối B:** Cả chỉ số cấp sản phẩm (`M1`: tỷ lệ PR đạt review ngay vòng đầu, target `≥ 75%`, ngưỡng xấu `< 50%`) và cấp workflow (`M2`: tỷ lệ PR rework `≥ 2` vòng, target `≤ 25%`, ngưỡng xấu `> 45%`; `M3`: thời gian trung vị mở–approve PR, target giảm `≥ 20%`) đều đang **`Chưa đo`**.
-- **Vì sao chọn `SỬA` (đề xuất có điều kiện):** Chưa có bằng chứng đo lường cho thấy việc dùng Copilot hiện tại đạt ngưỡng chất lượng (`M1 ≥ 75%`, `M2 ≤ 25%`), trong khi quy trình hiện tại thiếu điểm chặn trước `W3`. Do đó nhóm **không kết luận mở rộng**, mà ưu tiên sửa quy trình theo luồng TO-BE và đo kiểm chứng trước.
-- **Quy tắc khi chỉ số trái chiều hoặc có rủi ro:** Chất lượng và tin cậy (`M1`, `M2`) luôn ưu tiên cao hơn tốc độ (`M3`). Nếu xảy ra sự cố đưa dữ liệu nhạy cảm/secret vào prompt hoặc `M1 < 40%` trong 2 tuần liên tiếp dù đã sửa, kích hoạt nhánh **DỪNG** ngay tại module liên quan và quay về quy trình thủ công.
+### Sử dụng AI
 
-## 5. Việc tiếp theo
-
-| Việc cần làm | Người thực hiện | Hạn hoàn thành | Cách kiểm tra lại | Điều kiện đổi quyết định |
-|---|---|---|---|---|
-| Đo baseline `M1`, `M2`, `M3` trên `n = 10` PR hợp lệ gần nhất (ẩn danh) | Nguyễn Xuân Hùng (`M1`, `M2`) & Bùi Quang Hiếu (`M3`) | Ngày 7 (chặng 0–30 ngày) | Đối chiếu bảng thống kê PR và log comment review trong nhóm | Có số baseline để phân biệt lỗi do spec vs lỗi do dùng Copilot |
-| Rà cấu hình loại trừ `.env`/file nhạy cảm & tạo mẫu **PR Self-Check** trong repo | Bùi Quang Hiếu | Ngày 10 (chặng 0–30 ngày) | Kiểm tra mẫu mô tả PR mới và `.gitignore` trên nhánh chính | Hoàn tất điều kiện nền để bắt đầu pilot luồng TO-BE |
-| Chạy pilot luồng TO-BE và tổng hợp nhãn `ai-rework` sau 4 tuần | Hiếu & Hùng (cùng Reviewer) | Mốc ngày 30 & ngày 60 | So sánh `M1`, `M2`, `M3` trước–sau cùng quy tắc vào/ra | Chuyển sang **Tiếp tục/Mở rộng** nếu `M1 ≥ 75%`, `M2 ≤ 25%`, `M3` không xấu đi; ngược lại giữ **Sửa** hoặc **Dừng** |
-
----
-
-## Ghi nhận sử dụng AI (theo [RULES.md](../RULES.md))
-
-- **Đã dùng vào việc gì:** Dùng trợ lý AI để rà soát yêu cầu theo [RUBRIC.md](../RUBRIC.md), chuẩn hóa cấu trúc bảng biểu Khối A/B, thiết kế luồng AS-IS/TO-BE và viết nháp Dashboard/Memo theo tình huống phát triển phần mềm dùng GitHub Copilot.
-- **Đã giữ hoặc sửa gì:** Không sử dụng bất kỳ số đo, log hay phỏng vấn giả nào do AI sinh ra; giữ nguyên trạng thái `Chưa đo` và `Giả thuyết chờ kiểm chứng` cho các phần nhóm chưa trực tiếp đo lường.
-- **Kiểm lại bằng cách nào:** Thành viên nhóm kiểm tra lại toàn bộ liên kết giữa phạm vi (`W1`–`W3`), nguyên nhân (`A1`–`A2`), chỉ số (`M1`–`M3`), luật quyết định và tính thống nhất giữa `dashboard-v2.md`, `decision-memo.md`, `TEAM.md` trước khi nộp.
+Nhóm dùng trợ lý AI để soạn nháp, rà [rubric](../RUBRIC.md), đối chiếu công thức, kiểm tra liên kết và tóm tắt lịch sử thay đổi của một bài test cho E3. Bản tóm tắt đã được đối chiếu với phiên bản merge, không suy diễn nội dung review từ số commit. Bản chỉnh giữ ba workflow, bổ sung M0 để tách gợi ý thô khỏi PR đã sửa và phân biệt ngưỡng duy trì với mở rộng. Các ngưỡng được kiểm tra bằng tình huống biên trong dashboard; không coi ví dụ là số đo thật. Hai thành viên cần xác nhận quan sát thực tế và phần đóng góp của mình trước khi nộp theo [quy định](../RULES.md).
